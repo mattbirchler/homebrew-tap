@@ -1,9 +1,9 @@
 class Quicksubs < Formula
-  desc "Transcribe audio and video files with Apple SpeechAnalyzer, OpenAI Whisper, or NVIDIA Parakeet"
+  desc "Transcribe audio and video files with Apple SpeechAnalyzer, Whisper, Parakeet, or Cohere"
   homepage "https://github.com/mattbirchler/quicksubs"
-  url "https://github.com/mattbirchler/quicksubs/releases/download/v1.7.0/quicksubs-1.7.0.zip"
-  sha256 "5fadd12753830af179eb1d06bba95bbb8e270d1e0ccabfeb19fed222f22289ab"
-  version "1.7.0"
+  url "https://github.com/mattbirchler/quicksubs/releases/download/v1.8.0/quicksubs-1.8.0.zip"
+  sha256 "65aede3ae6acf1d021df75ce57ae27246be421caa0b653c4d9731aa2b255fe89"
+  version "1.8.0"
 
   depends_on macos: :tahoe
 
