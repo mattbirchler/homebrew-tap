@@ -1,6 +1,6 @@
 cask "workbench" do
-  version "0.12.1,79"
-  sha256 "e24d9c7e70da7768402cf79bd70cac3ca474db2639d1e243b87855fdd76e8a58"
+  version "0.13,80"
+  sha256 "7fa5986109cfb45fd657f8130a86eabc866a9adcf5a18c8489cde7ef1320372d"
 
   url "https://github.com/mattbirchler/workbench/releases/download/v#{version.csv.first}-#{version.csv.second}/Workbench-#{version.csv.first}-#{version.csv.second}.zip"
   name "Workbench"
@@ -15,7 +15,6 @@ cask "workbench" do
 
   # Sparkle keeps installed copies up to date, so brew leaves them alone.
   auto_updates true
-  depends_on arch: :arm64
   depends_on macos: :tahoe
 
   app "Workbench.app"
