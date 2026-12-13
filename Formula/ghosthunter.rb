@@ -1,27 +1,17 @@
 class Ghosthunter < Formula
   desc "Search your own Ghost blog from the terminal and get the link"
   homepage "https://github.com/mattbirchler/ghosthunter"
-  url "https://github.com/mattbirchler/ghosthunter/releases/download/v1.0.0/ghosthunter-1.0.0.zip"
-  sha256 "e3389666a4178f2009da22f45cd7312c3aab0286bfc9b08b60aa4772ebf17cbc"
+  url "https://github.com/mattbirchler/ghosthunter/releases/download/v1.1.0/ghosthunter-1.1.0.zip"
+  sha256 "7314090e4c9c7fcbbe6e8b9512ef384c43cb286be1c1309e4eead2ef5435cd67"
   license "MIT"
 
-  # Needs the Keychain and pbcopy, so macOS only.
+  # A universal (Apple silicon and Intel) binary that uses the Keychain and
+  # pbcopy, so macOS only. No runtime dependencies: SQLite is built in.
   depends_on :macos
-  # Runs TypeScript directly via Node's native type stripping, which needs 26.
-  depends_on "node"
 
   def install
-    libexec.install "bin", "src", "package.json", "README.md", "LICENSE"
-
-    # Point at Homebrew's node explicitly rather than relying on the shebang,
-    # so an older node earlier in PATH cannot break the install.
-    %w[ghosthunter ght].each do |name|
-      (bin/name).write <<~SH
-        #!/bin/bash
-        exec "#{formula_opt_bin("node")}/node" "#{libexec}/bin/ghosthunter.ts" "$@"
-      SH
-      chmod 0755, bin/name
-    end
+    bin.install "ghosthunter"
+    bin.install_symlink "ghosthunter" => "ght"
   end
 
   test do
