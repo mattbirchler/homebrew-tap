@@ -1,27 +1,29 @@
 class Birchfeed < Formula
   desc "The Birchfeed News Stream in your terminal"
   homepage "https://github.com/mattbirchler/birchfeed-cli"
-  url "https://github.com/mattbirchler/birchfeed-cli/releases/download/v0.1.0/birchfeed-0.1.0.zip"
-  sha256 "70512f35aa550c4f277ce1f515be81f21f176f1a0e0d9f399bad16bbeff7a3c4"
+  version "0.2.0"
   license "MIT"
 
-  # Runs TypeScript directly via Node's native type stripping, which needs 26.
-  # No :macos dependency: the token falls back to a 0600 config file and the
-  # clipboard to OSC 52 / wl-copy / xclip, so Linux is fully supported.
-  depends_on "node"
+  # macOS gets the signed, notarized universal binary from the release. Linux
+  # builds from the tagged source, so one formula still serves both.
+  on_macos do
+    url "https://github.com/mattbirchler/birchfeed-cli/releases/download/v0.2.0/birchfeed-0.2.0.zip"
+    sha256 "99d6ea8bb0652e8cb501500af973f68b46818924dab1ac5a5858930c96af906a"
+  end
+
+  on_linux do
+    url "https://github.com/mattbirchler/birchfeed-cli/archive/refs/tags/v0.2.0.tar.gz"
+    sha256 "3987ad317c583df62fe00ebe8ec9cd2e2cb9d789312a375c1a55d0f99a297e46"
+    depends_on "rust" => :build
+  end
 
   def install
-    libexec.install "bin", "src", "package.json", "README.md", "LICENSE"
-
-    # Point at Homebrew's node explicitly rather than relying on the shebang,
-    # so an older node earlier in PATH cannot break the install.
-    %w[birchfeed bf].each do |name|
-      (bin/name).write <<~SH
-        #!/bin/bash
-        exec "#{formula_opt_bin("node")}/node" "#{libexec}/bin/birchfeed.ts" "$@"
-      SH
-      chmod 0755, bin/name
+    if OS.mac?
+      bin.install "birchfeed"
+    else
+      system "cargo", "install", *std_cargo_args
     end
+    bin.install_symlink "birchfeed" => "bf"
   end
 
   test do
