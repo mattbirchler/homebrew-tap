@@ -1,18 +1,18 @@
 class Birchcast < Formula
   desc "Publish and manage podcasts on a Birchcast server"
   homepage "https://github.com/mattbirchler/birchcast-cli"
-  version "0.1.25"
+  version "0.1.55"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/mattbirchler/birchcast-cli/releases/download/v0.1.25/birchcast-0.1.25-arm64.zip"
-    sha256 "53e9115f97b3fac33c5fe57f911f831dabbf47fe880628f3886d945ec183895e"
+    url "https://github.com/mattbirchler/birchcast-cli/releases/download/v0.1.55/birchcast-0.1.55-arm64.zip"
+    sha256 "0582a2ec0bcd7c0e0a81e9dfeef3dd0265ce33183eee2689b7d28d1300696ff5"
   end
 
   on_intel do
-    url "https://github.com/mattbirchler/birchcast-cli/releases/download/v0.1.25/birchcast-0.1.25-x86_64.zip"
-    sha256 "02cb782e445994e5b5a7fc02eaac5a669d2ba96f20d363a077e58c8f9ec7ae21"
+    url "https://github.com/mattbirchler/birchcast-cli/releases/download/v0.1.55/birchcast-0.1.55-x86_64.zip"
+    sha256 "f37bb38ae9fa0b1901fee0eefe21fc5b482e7b928d90b80082c8c389cf8a1531"
   end
 
   def install
