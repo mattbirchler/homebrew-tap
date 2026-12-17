@@ -1,6 +1,6 @@
 cask "days-since" do
-  version "1.0,10"
-  sha256 "9f2e52fb3c3bf9a8a35981c60554230990a2692258f7293962b9c9110e17331d"
+  version "1.0,12"
+  sha256 "e30280ebc805ec8fa5bd8d84f7a2a8d864bb10e59f0fa196a61e7c2da694ed54"
 
   url "https://github.com/mattbirchler/DaysSince-releases/releases/download/mac-v#{version.csv.first}-#{version.csv.second}/DaysSince-#{version.csv.first}-#{version.csv.second}.zip"
   name "Days Since"
