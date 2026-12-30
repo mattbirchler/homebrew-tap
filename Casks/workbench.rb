@@ -1,6 +1,6 @@
 cask "workbench" do
-  version "0.21,90"
-  sha256 "d28da0d86ea01744391135e60c4233a50708aa32e498c7b5fbd7e1fafaf25f18"
+  version "0.22,91"
+  sha256 "1552593c2e223579f5691c482c827b6762bc09efdfb46d619a6ff3aa637f50da"
 
   url "https://github.com/mattbirchler/workbench/releases/download/v#{version.csv.first}-#{version.csv.second}/Workbench-#{version.csv.first}-#{version.csv.second}.zip"
   name "Workbench"
